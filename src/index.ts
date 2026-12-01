@@ -307,7 +307,7 @@ function printHelp(topic?: string) {
         "one with `keys create --mail-access`, or turn it on or off for an existing",
         "key with `keys update --mail-access true|false`. Turning it off signs mail",
         "apps out at once; the key keeps working for the API. Turn it off before",
-        "revoking the key. The organisation needs IMAP / SMTP access enabled.",
+        "revoking the key.",
         "",
         "webhook: where the inbox POSTs events (new message, delivery, bounce).",
         "Set it only if you want to react in real time; otherwise poll with",

@@ -176,7 +176,7 @@ function apiErrorBody(err: ApiError): { error?: unknown; message?: unknown } {
 }
 
 // The default ApiError message is only "OpenMail API error (403)"; surface the
-// API's explanation when the organisation doesn't have IMAP / SMTP yet.
+// API's explanation when IMAP / SMTP is turned off for the organisation.
 async function withMailAccessHint(request: () => Promise<unknown>) {
   try {
     return await request();

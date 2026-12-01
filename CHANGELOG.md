@@ -17,7 +17,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Thi
 
 - `openmail inbox keys revoke` explains how to turn mail access off when the key is still used for IMAP / SMTP.
 
-Needs IMAP / SMTP access for the organisation and the API's `/mail-client` endpoint and `mailAccess` key field.
+Needs the API's `/mail-client` endpoint and `mailAccess` key field.
 
 ## [0.15.0]
 
