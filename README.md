@@ -50,6 +50,13 @@ openmail inbox keys create --inbox-id inb_xxx [--name <name>] --json
 openmail inbox keys list --inbox-id inb_xxx
 openmail inbox keys revoke --inbox-id inb_xxx --key-id key_xxx
 
+# Mail apps (Apple Mail, Outlook, Thunderbird) over IMAP / SMTP, SSL/TLS.
+# Username: the inbox address. Password: an inbox key with mail access.
+openmail inbox mail-client --inbox-id inb_xxx
+openmail inbox keys create --inbox-id inb_xxx --name "Apple Mail" --mail-access --json
+# Turn mail access on or off for an existing key (turn it off before revoking)
+openmail inbox keys update --inbox-id inb_xxx --key-id key_xxx --mail-access false
+
 # Inbox webhook (real-time events). Set after creating the inbox, if needed.
 openmail inbox webhook set --inbox-id inb_xxx --url https://example.com/hooks/openmail
 openmail inbox webhook test --inbox-id inb_xxx

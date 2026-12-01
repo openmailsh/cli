@@ -6,6 +6,19 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Thi
 
 ---
 
+## [0.16.0]
+
+### Added
+
+- Set up mail apps (Apple Mail, Outlook, Thunderbird) to read and send as an inbox over IMAP / SMTP. `openmail inbox mail-client --inbox-id <id>` prints the username, servers and ports (SSL/TLS). The password is an inbox key with mail access.
+- `openmail inbox keys create --mail-access` creates a key that can sign in to mail apps. `openmail inbox keys update --key-id <key_id> --mail-access true|false` turns it on or off for an existing key. Key lists show `mailAccess` for each key.
+
+### Changed
+
+- `openmail inbox keys revoke` explains how to turn mail access off when the key is still used for IMAP / SMTP.
+
+Needs IMAP / SMTP access for the organisation and the API's `/mail-client` endpoint and `mailAccess` key field.
+
 ## [0.15.0]
 
 ### Added
