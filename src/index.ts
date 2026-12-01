@@ -2,7 +2,7 @@
 
 import { parseArgs } from "./lib/args";
 import { version } from "../package.json";
-import { runInboxCommand } from "./commands/inbox";
+import { formatMailClientSettings, runInboxCommand, type MailClientSettings } from "./commands/inbox";
 import { runPodCommand } from "./commands/pod";
 import { runDomainCommand } from "./commands/domain";
 import { runPolicyCommand } from "./commands/policy";
@@ -187,7 +187,11 @@ async function main() {
     throw new Error(`unknown command: ${command}`);
   }
 
-  printData(ctx, output);
+  if (ctx.output === "human" && command === "inbox" && parsed.command[1] === "mail-client") {
+    process.stdout.write(formatMailClientSettings(output as MailClientSettings));
+  } else {
+    printData(ctx, output);
+  }
 
   // After the command's own output: a one-line nudge when a newer CLI is
   // published (cached, once-a-day registry hit, never in --json mode).
@@ -279,9 +283,11 @@ function printHelp(topic?: string) {
         "  get --inbox-id <inbox_id>",
         "  update --inbox-id <inbox_id> --display-name <sender name>",
         "  delete --inbox-id <inbox_id>",
-        "  keys create --inbox-id <inbox_id> [--name <name>]",
+        "  keys create --inbox-id <inbox_id> [--name <name>] [--mail-access]",
         "  keys list --inbox-id <inbox_id>",
+        "  keys update --inbox-id <inbox_id> --key-id <key_id> --mail-access true|false",
         "  keys revoke --inbox-id <inbox_id> --key-id <key_id>",
+        "  mail-client --inbox-id <inbox_id>",
         "  webhook set --inbox-id <inbox_id> --url <url>",
         "  webhook clear --inbox-id <inbox_id>",
         "  webhook rotate-secret --inbox-id <inbox_id>",
@@ -295,6 +301,14 @@ function printHelp(topic?: string) {
         "pod-scoped key; inbox-scoped keys cannot mint keys. The token is shown",
         "once at creation and never retrievable again.",
         "",
+        "mail apps: Apple Mail, Outlook or Thunderbird can read (IMAP) and send",
+        "(SMTP) as the inbox. `mail-client` prints the servers and ports (SSL/TLS).",
+        "Sign in with the inbox address and an inbox key with mail access: create",
+        "one with `keys create --mail-access`, or turn it on or off for an existing",
+        "key with `keys update --mail-access true|false`. Turning it off signs mail",
+        "apps out at once; the key keeps working for the API. Turn it off before",
+        "revoking the key.",
+        "",
         "webhook: where the inbox POSTs events (new message, delivery, bounce).",
         "Set it only if you want to react in real time; otherwise poll with",
         "`threads list --is-read false`. Account-wide key only.",
@@ -302,6 +316,8 @@ function printHelp(topic?: string) {
         "Examples:",
         "  openmail inbox create --display-name \"Research agent\" --json",
         "  openmail inbox keys create --inbox-id inb_xxx --name research --json",
+        "  openmail inbox keys create --inbox-id inb_xxx --name \"Apple Mail\" --mail-access --json",
+        "  openmail inbox mail-client --inbox-id inb_xxx",
         "  openmail inbox webhook set --inbox-id inb_xxx --url https://example.com/hooks/openmail",
         "",
         ...globalFlags,
