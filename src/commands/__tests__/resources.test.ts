@@ -239,6 +239,31 @@ describe("messages search", () => {
   });
 });
 
+describe("threads get", () => {
+  const command = (...flags: string[]) => parseArgs(["threads", "get", "--thread-id", "t/1", ...flags]);
+
+  it("uses the API default and sends the oldest message ID for the previous page", async () => {
+    const { client, calls } = fakeClient();
+    await runThreadsCommand(client, command());
+    await runThreadsCommand(client, command("--before", "msg+1", "--limit=100"));
+    expect(calls).toEqual([
+      { method: "GET", path: "/v1/threads/t%2F1/messages", query: {} },
+      { method: "GET", path: "/v1/threads/t%2F1/messages", query: { before: "msg+1", limit: 100 } },
+    ]);
+  });
+
+  it.each(["0", "101", "1.5", "5a", ""])("rejects limit %s before the request", async limit => {
+    const { client, calls } = fakeClient();
+    await expect(runThreadsCommand(client, command("--limit", limit))).rejects.toThrow("--limit");
+    expect(calls).toEqual([]);
+  });
+
+  it("rejects a missing cursor value", async () => {
+    const { client } = fakeClient();
+    await expect(runThreadsCommand(client, command("--before"))).rejects.toThrow("--before");
+  });
+});
+
 describe("attachments", () => {
   it("prints both attachment IDs in thread and inbox message listings", async () => {
     const { client } = fakeClient();

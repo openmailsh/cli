@@ -93,7 +93,10 @@ openmail threads list
 
 # Search messages: every word must appear in the subject, body, sender or To address
 openmail messages search --query "invoice acme" --json
-openmail threads get --thread-id thr_xxx
+# Get the newest 50 messages, oldest first. Use --limit for 1 to 100.
+openmail threads get --thread-id thr_xxx --json
+# When hasMore is true, use data[0].id from that page as --before.
+openmail threads get --thread-id thr_xxx --before msg_xxx --limit 20 --json
 
 # Browse standard and custom folders (uses the default inbox if --inbox-id is omitted)
 openmail folders list --inbox-id inb_xxx --json
