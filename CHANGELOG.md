@@ -6,6 +6,14 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Thi
 
 ---
 
+## [0.17.0]
+
+### Added
+
+- `threads get` accepts `--limit` (1–100, default 50) and `--before` for older messages. The API returns the newest page in chronological order. When `hasMore` is true, pass `data[0].id` as `--before`. `total` counts visible messages across the thread.
+
+Requires the paginated thread messages API.
+
 ## [0.16.0]
 
 ### Added

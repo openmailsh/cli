@@ -28,7 +28,16 @@ export async function runThreadsCommand(
   if (action === "get") {
     const threadId = getStringFlag(parsed.flags, "thread-id");
     if (!threadId) throw new Error("missing --thread-id");
-    return client.get(`/v1/threads/${encodeURIComponent(threadId)}/messages`);
+    const raw = getStringFlag(parsed.flags, "limit");
+    if ("limit" in parsed.flags && (!raw || !/^\d+$/.test(raw) || Number(raw) < 1 || Number(raw) > 100)) {
+      throw new Error("--limit must be an integer from 1 to 100");
+    }
+    const before = getStringFlag(parsed.flags, "before");
+    if ("before" in parsed.flags && !before) throw new Error("--before needs a message ID");
+    return client.get(`/v1/threads/${encodeURIComponent(threadId)}/messages`, {
+      limit: raw ? Number(raw) : undefined,
+      before,
+    });
   }
 
   if (action === "read") {
